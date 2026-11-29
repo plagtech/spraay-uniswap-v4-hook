@@ -130,6 +130,25 @@ forge script script/DeployBatchDistributeHook.s.sol:DeployBatchDistributeHookScr
 
 The script mines a salt for the `afterInitialize | afterDonate` flags, deploys through the deterministic CREATE2 deployer (`0x4e59b44847b379578588920cA78FbF26c0B4956C`), checks the resulting address, and prints the matching `forge verify-contract` command.
 
+## Live pool on Base
+
+A native ETH / USDC pool uses the hook on Base. Creating it registered the PoolId with the hook, so distributions can be attributed to it.
+
+| | |
+| --- | --- |
+| PoolId | `0x1e2f50bab1ef6f8b8b59cebf2d787d46ab8f9a29a8be78450c0214a608b2bc79` |
+| Pool key | `currency0` `0x0000000000000000000000000000000000000000` (native ETH), `currency1` `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` (USDC), `fee` 3000, `tickSpacing` 60, `hooks` `0x2aB86A34661C0629C62A0f1980c96D41Ea471010` |
+| Pool creation | [`0x64579b5e…319883`](https://basescan.org/tx/0x64579b5eb6a857150a4e498931d106e19be38c7d4deab8f654b09fb5da319883) (block 63702699) |
+| Distribution proof | [`0xf040b24f…7d16ef9a`](https://basescan.org/tx/0xf040b24f660e041a0a3ce66ecb386f90f71982ed75c51af07ff356097d16ef9a): `batchDistributeEqual` of 1000 raw USDC to each of 3 recipients, plus the 0.3% fee, in one transaction |
+
+The liquidity is a small test position (about $5 of ETH and $5 of USDC, full range), not a trading venue. The pool creation and the full proof records are in [`deployments/base.json`](deployments/base.json).
+
+Distributions on this deployment are operator-only. An operator points a distribution at the pool by passing its PoolId as `poolId` to `batchDistribute` or `batchDistributeEqual`. Teams that want operator access can [open an issue](https://github.com/plagtech/spraay-uniswap-v4-hook/issues) on this repo. A self-serve version, where a pool's creator operates their own pool, is planned.
+
+**Gas limit.** Spraay only attempts each transfer while at least 150,000 gas remains (`MIN_GAS_PER_TRANSFER`, `src/SprayContract.sol:271` and `:281`). Callers must leave at least 150k gas beyond what the call uses, or the batch reverts with `Insufficient gas`. Use `eth_estimateGas`, which finds a limit that passes the check. A limit set by simulating the call and multiplying its gas used, which is what `forge script` does by default, can revert. Example: [`0x357b3025…40655c50`](https://basescan.org/tx/0x357b3025df00c25621d5408a276abe0092459c906d4775a8e72fc84a40655c50) reverted with a 295,868 limit for a three-recipient batch that uses 214,204 gas. `eth_estimateGas` gave 376,714, and the same call succeeded with a 450,000 limit.
+
+The [Gas](#gas) table above was measured against `MockSpraay`, not the deployed contract, so it doesn't reflect this check.
+
 ## Development
 
 ```sh

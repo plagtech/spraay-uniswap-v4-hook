@@ -27,6 +27,59 @@
     "verified": true,
     "verifiedOn": ["basescan", "sourcify"]
   },
+  "pools": [
+    {
+      "name": "ETH/USDC 0.30%",
+      "poolId": "0x1e2f50bab1ef6f8b8b59cebf2d787d46ab8f9a29a8be78450c0214a608b2bc79",
+      "poolKey": {
+        "currency0": "0x0000000000000000000000000000000000000000",
+        "currency1": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "fee": 3000,
+        "tickSpacing": 60,
+        "hooks": "0x2aB86A34661C0629C62A0f1980c96D41Ea471010"
+      },
+      "initTx": "0x64579b5eb6a857150a4e498931d106e19be38c7d4deab8f654b09fb5da319883",
+      "blockNumber": 63702699,
+      "startingSqrtPriceX96": "3211576634845104458276440",
+      "startingTick": -202277,
+      "position": {
+        "positionManager": "0x7C5f5A4bBd8fD63184577525326123B519429bDc",
+        "tokenId": 3260232,
+        "owner": "0x867c6c5487Ea8504010B776a7a1475751F1b40a1",
+        "tickLower": -887220,
+        "tickUpper": 887220,
+        "liquidity": "123347768903",
+        "amount0Wei": "3042934418686274",
+        "amount1Raw": "5000000",
+        "note": "small test position"
+      },
+      "proofs": [
+        {
+          "function": "batchDistributeEqual",
+          "status": "failed",
+          "txHash": "0x357b3025df00c25621d5408a276abe0092459c906d4775a8e72fc84a40655c50",
+          "blockNumber": 63704292,
+          "reason": "SprayContract \"Insufficient gas\": gas limit 295868 left less than MIN_GAS_PER_TRANSFER (150000) before a transfer"
+        },
+        {
+          "function": "batchDistributeEqual",
+          "status": "success",
+          "txHash": "0xf040b24f660e041a0a3ce66ecb386f90f71982ed75c51af07ff356097d16ef9a",
+          "blockNumber": 63705681,
+          "gasLimit": 450000,
+          "gasUsed": 214204,
+          "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "recipients": [
+            "0x8abF7609a1a31A90916D33E4D4D1874F9a4eb839",
+            "0xe69fc2AcE44ca425Aa7a12cD26Fdc1B4742F539d",
+            "0x2f92fF3B5a5Cc6343F82B79d3773C2378EB6aD6d"
+          ],
+          "amountEachRaw": "1000",
+          "feeRaw": "9"
+        }
+      ]
+    }
+  ],
   "superseded": {
     "BatchDistributeHook": {
       "address": "0xB9c1aB7BD023C784c19B8e9F10CE9CDEd9fF9010",
